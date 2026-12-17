@@ -18,6 +18,6 @@ cu-words-untitlo.txt: untitlo.py cu-words-errata.txt
 	echo "Expanding titlo"
 	python -m untitlo
 
-cu-words-errata.txt: errata.py cu-words.txt
+cu-words-errata.txt: errata.py cu-words.txt cu-words-addendum.txt
 	echo "Apply errata"
 	python -m errata

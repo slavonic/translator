@@ -30,13 +30,21 @@ its count separated with TAB.
 python -m make_words -i cu-books.txt elis.txt -o cu-words.txt
 ```
 
-## Build list of CU words with expanded titlo `cu-words-untitlo.txt`
-Takes `cu-words.txt` and tries its best to convert CU word to "expanded" form (where
-titlo-ed acronyms are detected). Output has three fields TAB-separated: original CU word,
-expanded CU word, and frequency count.
+## Apply errata `cu-words-errata.txt`
+Fixes misspelt words and prefers abbreviated spellings (`ERRATA` in `errata.py`), and adds
+words the corpus lacks (`cu-words-addendum.txt`, word and count TAB-separated).
 
 ```bash
-python -m untitlo -i cu-words.txt -o cu-words-untitlo.txt
+python -m errata -i cu-words.txt -o cu-words-errata.txt
+```
+
+## Build list of CU words with expanded titlo `cu-words-untitlo.txt`
+Expands titlo with [cslavonic](https://github.com/pgmmpk/cslavonic) (`expand_titlo`); fix
+titlo rules there. Numerals are left as written. Output has three fields TAB-separated:
+original CU word, expanded CU word, and frequency count.
+
+```bash
+python -m untitlo -i cu-words-errata.txt -o cu-words-untitlo.txt
 ```
 
 ## Build training dataset (pairs of CU and Civic)
