@@ -174,6 +174,22 @@ ERRATA = {
     'преполов': None,
     'ᲂу҆ч҃нкѡмъ': 'ᲂу҆ч҃нкѡ\u0301мъ',
     'ᲂу҆чн҃кѡмъ': 'ᲂу҆чн҃кѡ\u0301мъ',
+    # abbreviated forms preferred over the full spelling
+    'а҆рхїепі́скопъ': 'а҆рхїепⷭ҇кпъ',
+    'а҆рхїепі́скопы': 'а҆рхїепⷭ҇кпы',
+    'а҆рхїепі́скопѡмъ': 'а҆рхїепⷭ҇кпѡмъ',
+    'свѧще́нниками': 'сщ҃е́нниками',
+    'свѧще́нники': 'сщ҃е́нники',
+    'свѧще́нникѡвъ': 'сщ҃е́нникѡвъ',
+    'свѧще́нникѡмъ': 'сщ҃е́нникѡмъ',
+    'свѧще́нницы': 'сщ҃е́нницы',
+    'свѧще́нниче': 'сщ҃е́нниче',
+    'є҆пі́скопи': 'є҆пⷭ҇кпи',
+    'є҆пі́скопъ': 'є҆пⷭ҇кпъ',
+    'є҆пі́скопы': 'є҆пⷭ҇кпы',
+    'є҆пі́скопѡвъ': 'є҆пⷭ҇кпѡвъ',
+    'є҆пі́скопѡмъ': 'є҆пⷭ҇кпѡмъ',
+    'є҆пі́скопѣхъ': 'є҆пⷭ҇кпѣхъ',
 }
 
 parser = argparse.ArgumentParser(description='Applies errata to the word list')
@@ -188,6 +204,9 @@ for word, count in scan(args.input):
     word = ERRATA.get(word, word)
     if word is not None:
         counter[word] += count
+
+for word, count in scan('cu-words-addendum.txt'):  # words the corpus lacks: rare case forms
+    counter[word] += count
 
 with open(args.output, 'w', encoding='utf-8') as f:
     for word, count in sorted(counter.items()):
